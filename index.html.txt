@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Свадьба Романа и Дарьи</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Georgia", serif;
+  background: url("background.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+}
+
+.overlay {
+  background: rgba(255, 255, 255, 0.88);
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+}
+
+h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin-top: 40px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.section {
+  margin-top: 40px;
+}
+
+.schedule p {
+  margin: 8px 0;
+}
+
+form {
+  margin-top: 30px;
+}
+
+input, select, textarea, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+button {
+  background: #d6c3b5;
+  border: none;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:hover {
+  background: #c4ad9d;
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+<div class="container">
+
+<h1>Роман & Дарья</h1>
+
+<p><strong>Дорогие друзья и родные!</strong></p>
+
+<p>
+Это приглашение создано специально для вас, чтобы вы без исключения прибыли
+на наше скромное мероприятие, которое в народе называется <strong>СВАДЬБА</strong>.
+</p>
+
+<p>
+Поздравляем! Если вы получили это приглашение — значит, вы выиграли в лотерею 😉
+Ведь этот праздник в нашей жизни будет единственным,
+и мы посчитали вас достойными разделить его вместе с нами.
+</p>
+
+<h2>📅 Программа дня</h2>
+
+<div class="schedule">
+<p><strong>11:20</strong> — Торжественная регистрация брака  
+<br>ЗАГС г. Владивосток, ул. Печерская, д. 8  
+<br>(просим прибыть немного заранее)</p>
+
+<p><strong>12:40 – 15:00</strong> — Фотосессия</p>
+
+<p><strong>18:00</strong> — Торжественный банкет  
+<br>Загородный домик (на природе)</p>
+
+<p><strong>23:00</strong> — Завершение празднования</p>
+</div>
+
+<h2>👗 Дресс-код</h2>
+<p>
+Пастельные тона — на торжественной регистрации  
+<br>Свободная форма одежды — на банкете
+</p>
+
+<h2>🎁 Подарки</h2>
+<p>
+Не ломайте голову над подарком —  
+мы будем рады вашим тёплым пожеланиям в конвертах 💌
+</p>
+
+<h2>📝 Подтверждение присутствия</h2>
+<p>Пожалуйста, заполните анкету до <strong>25.03.2026</strong></p>
+
+<form id="weddingForm">
+<input type="text" id="name" placeholder="Имя и фамилия" required>
+
+<select id="attendance">
+<option>Смогу присутствовать</option>
+<option>К сожалению, не смогу</option>
+</select>
+
+<select id="alcohol">
+<option>Алкоголь не пью</option>
+<option>Вино</option>
+<option>Шампанское</option>
+<option>Крепкий алкоголь</option>
+</select>
+
+<select id="food">
+<option>Мясные блюда</option>
+<option>Рыбные блюда</option>
+<option>Вегетарианские</option>
+</select>
+
+<textarea id="wishes" placeholder="Ваши пожелания"></textarea>
+
+<button type="submit">Отправить</button>
+</form>
+
+<p style="margin-top:40px;">
+Спасибо вам за внимание!  
+<br>Просим принести с собой радость и веселье в душе —  
+ведь большего нам и не нужно 🤍
+</p>
+
+</div>
+</div>
+
+<script>
+const TOKEN = "8383274956:AAFABMDw8X4L_kxCidumGlalayx9Of07trw";
+const CHAT_ID = "201054754";
+
+document.getElementById("weddingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const text =
+`💍 Новая анкета
+Имя: ${name.value}
+Присутствие: ${attendance.value}
+Алкоголь: ${alcohol.value}
+Еда: ${food.value}
+Пожелания: ${wishes.value}`;
+
+  fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: CHAT_ID,
+      text: text
+    })
+  }).then(() => {
+    alert("Спасибо! Ваш ответ отправлен 💌");
+    weddingForm.reset();
+  });
+});
+</script>
+
+</body>
+</html>
